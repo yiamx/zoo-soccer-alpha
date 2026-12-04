@@ -661,7 +661,7 @@ function vSc(){G.sc=G.sc||[0,0,0];var t=G.stier||0,h='<div class="card"><p>'+G.m
 function vZo(){var h='<div class="card"><p>'+G.msg+'</p></div><div class="card"><h2>สวนสัตว์ของฉัน</h2>';
  BN.forEach(function(n,i){var c=80*(G.b[i]+1);h+='<p><b>'+n+'</b> เลเวล '+G.b[i]+'/3 <span class="s mute">'+BD[i]+'</span> <button class="g" onclick="bup('+i+')"'+(G.b[i]>=3||G.coins<c?" disabled":"")+'>อัปเกรด 🪙'+c+'</button></p>'});
  h+=vCoach();return h+'<p class="s mute">รายได้: เหรียญและตั๋วแมวมอง ได้จากผลแมตช์และจบฤดูกาล</p><button class="g" onclick="if(confirm(\'เริ่มเกมใหม่ทั้งหมด?\')){newGame();save();rd()}">เริ่มเกมใหม่</button></div>'+vSave()}
-function rd(){var vs={hf:["หอเกียรติยศ",vHof],lg:["ลีก",vLg],tm:["ทีม",vTm],sc:["แมวมอง",vSc],zo:["สวนสัตว์",vZo],mt:["แมตช์",vMt],tv:["ทีมคู่แข่ง",vTv],sm:["สรุปแมตช์",vSm],rp:["รายงานจบฤดูกาล",vRp]};
+function rd(){var vs={lg:["ลีก",vLg],tm:["ทีม",vTm],sc:["แมวมอง",vSc],zo:["สวนสัตว์",vZo],hf:["หอเกียรติยศ",vHof],mt:["แมตช์",vMt],tv:["ทีมคู่แข่ง",vTv],sm:["สรุปแมตช์",vSm],rp:["รายงานจบฤดูกาล",vRp]};
  $("nav").innerHTML=Object.keys(vs).filter(function(k){return k=="mt"?M:k=="tv"?V=="tv":(k=="sm"||k=="rp")?V==k:1}).map(function(k){return'<button class="'+(V==k?"":"g")+'" onclick="'+(M&&k!="mt"?"clearInterval(MI);":"")+'V=\''+k+'\';rd();'+(k=="mt"?"play()":"")+'">'+vs[k][0]+'</button>'}).join("");
  $("res").innerHTML=resHtml();$("app").innerHTML=vs[V][1]();if(G.retireQueue&&G.retireQueue.length)$("app").innerHTML+=vRetireModal();if(V!="mt")save();if(V=="tm"&&SEL>=0){var pf=$("pf");if(pf)pf.scrollIntoView({block:"nearest",behavior:"smooth"})}}
 boot();
