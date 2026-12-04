@@ -445,7 +445,7 @@ function runQuick(){var m=myMatch();if(!m)return null;var x=mkMatch(G.L.teams[m[
 function qs(){var m=myMatch();if(m){if(G.qc<1){G.msg="การ์ดซิมเร็วหมดแล้ว ต้องเล่นแมตช์เอง";return rd()}G.qc--}var pm=runQuick();endRound(pm);if(pm)V="sm";rd()}
 function simAll(){if(!G.tk){G.msg="ต้องมีตั๋วซิมทั้งฤดูกาล 🎫 (ได้เมื่อตกชั้น)";return rd()}G.tk--;var r0=G.L.round,msg="";for(var k=0;k<22-r0;k++){endRound(runQuick());msg=G.msg}V=(G.rep&&!G.rep.seen)?"rp":"lg";rd()}
 function startMatch(){clearInterval(MI);var m=myMatch();if(!m){endRound(null);return rd()}M=mkMatch(G.L.teams[m[0]],G.L.teams[m[1]],m);M.pl=m[0]==0?0:1;V="mt";SUBSEL=-1;rd();play()}
-function play(){clearInterval(MI);MI=setInterval(function(){if(M.n>=90){clearInterval(MI);var mm=M;setTimeout(function(){if(M===mm)endMatch()},2600);return}step(M);upd()},340)}
+function play(){clearInterval(MI);MI=setInterval(function(){if(M.n>=90){clearInterval(MI);var mm=M;setTimeout(function(){if(M===mm)endMatch()},2600);return}step(M);upd()},430)}
 function endMatch(){var x=M;M=null;endRound(x);V="sm";rd()}
 function subPick(i){var T=M.T[M.pl],inL=T.lu.indexOf(i)>=0;if(SUBSEL==i){SUBSEL=-1;return upd()}if(SUBSEL<0){SUBSEL=i;return upd()}
  var sIn=T.lu.indexOf(SUBSEL)>=0;if(sIn==inL||M.subs>=3){SUBSEL=i;return upd()}
@@ -466,7 +466,7 @@ function ballStep(dt){var b=M.ball;if(!b)b=M.ball={x:.5,y:.5,seq:[],q:[],wait:0,
  if(!tg){var t=b.poss,cand=M.pos[t].map(function(p){var u=M.cur[t+"_"+M.T[t].an.indexOf(p.a)]||p,prog=t==0?u.x:1-u.x;return{u:u,w:Math.hypot(u.x-b.x,u.y-b.y)<.05?0:.25+prog*1.1}}).filter(function(c){return c.w>0});
   var tot=cand.reduce(function(q,c){return q+c.w},0),x=Math.random()*tot,pick=cand[0];cand.some(function(c){x-=c.w;if(x<0){pick=c;return true}});
   tg={x:pick.u.x,y:pick.u.y,s:.4+Math.random()*.15,w:.12+Math.random()*.2}}
- b.tg=tg;var dx=tg.x-b.x,dy=tg.y-b.y,dd=Math.hypot(dx,dy),stp=(tg.s||.45)*dt;
+ b.tg=tg;var dx=tg.x-b.x,dy=tg.y-b.y,dd=Math.hypot(dx,dy),stp=(tg.s||.45)*dt*Math.min(1,Math.sqrt(dd)*2.2);
  if(dd<=stp+.004){b.x=tg.x;b.y=tg.y;b.wait=tg.w||0;b.tg=null;if(tg.reset){b.x=.5;b.y=.5;b.poss=1-b.poss;b.seq=[];b.wait=.6}}else{b.x+=dx/dd*stp;b.y+=dy/dd*stp}}
 function draw(){if(!M||V!="mt")return;var cv=$("cv");if(!cv)return;var c=cv.getContext("2d"),W=cv.width,H=cv.height,i;
  for(i=0;i<8;i++){c.fillStyle=i%2?"#388a50":"#2f7d46";c.fillRect(i*W/8,0,W/8,H)}
