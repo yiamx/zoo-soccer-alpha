@@ -350,7 +350,7 @@ function step(Mx){var oldM=M;M=Mx;Mx.n++;CURM=Mx.n;var T=Mx.T,C=[0,1].map(functi
 function growth(Pt){var L=(Pt&&Pt.lu?Pt.lu:[]).map(function(i){return Pt.an[i]}).filter(Boolean);if(!L.length)return{lv:0,ex:0,st:0};var n=L.length,sum=function(f){return L.reduce(function(q,a){return q+f(a)},0)/n};
  return{lv:sum(function(a){return a.lv||0}),ex:sum(function(a){return Math.max(0,(a.tr||[]).length-1)}),st:sum(function(a){var q=a.tq||{},t=0;for(var k in q)t+=q[k];return t})}}
 function aiTeam(nm,div,Pt){var g=growth(Pt),idx=SP.map(function(x,i){return i}).sort(function(){return Math.random()-.5}).slice(0,9),lo=div==1?2:div==2?1:0;
- var an=idx.map(function(i){var a=mk(i,Math.min(3,lo+rn(2)+Math.floor(g.lv*.35*(4-lo)/4+Math.random())));for(var k=rn(3)+(Math.random()<g.ex*.2?1:0);k>0;k--){var t=rn(TR.length);if(a.tr.indexOf(t)<0&&a.tr.length<3)a.tr.push(t)}a.tq={};a.tr.forEach(function(t){if(t>=12&&Math.random()<Math.min(.5,g.st*.25))a.tq[t]=1});if(Math.random()<.4+Math.min(.15,g.lv*.05)){var s=rn(4);a.eq={t:rn(3),sh:s,pa:s,so:Math.random()<.5?s:-1}}return a});
+ var an=idx.map(function(i){var a=mk(i,Math.min(5,lo+rn(2)+Math.floor(g.lv*.35*(4-lo)/4+Math.random())));for(var k=rn(3)+(Math.random()<g.ex*.2?1:0);k>0;k--){var t=rn(TR.length);if(a.tr.indexOf(t)<0&&a.tr.length<3)a.tr.push(t)}a.tq={};a.tr.forEach(function(t){if(t>=12&&Math.random()<Math.min(.5,g.st*.25))a.tq[t]=1});if(Math.random()<.4+Math.min(.15,g.lv*.05)){var s=rn(4);a.eq={t:rn(3),sh:s,pa:s,so:Math.random()<.5?s:-1}}return a});
  return{n:nm,an:an,lu:[0,1,2,3,4,5,6],fm:R(["2-3-1","3-2-1","2-2-2","3-1-2"]),press:rn(3),style:rn(3)}}
 function newLeague(div,season,Pt){var teams=[Pt].concat(AIN.map(function(n){return aiTeam(n,div,Pt)})),ar=[0,1,2,3,4,5,6,7,8,9,10,11],rd=[];
  for(var r=0;r<11;r++){var ms=[];for(var i=0;i<6;i++)ms.push(r%2?[ar[11-i],ar[i]]:[ar[i],ar[11-i]]);rd.push(ms);ar.splice(1,0,ar.pop())}
@@ -538,7 +538,7 @@ function crit(T,L,k,mx){var T2={an:T.an,lu:L,fm:T.fm},A=L.map(function(i){return
  if(k=="diversity"){var u={};A.forEach(function(a){u[a.sp]=1});return(Object.keys(u).length-1)/6}
  if(k=="homegrown")return A.reduce(function(q,a){return q+Math.min(a.se||0,5)/5},0)/7;
  if(k=="youth")return A.reduce(function(q,a){return q+Math.max(0,Math.min(1,(28-(a.ag||24))/12))},0)/7;
- if(k=="potential")return A.reduce(function(q,a){var v=a.iv?a.iv.p+a.iv.s+a.iv.k+a.iv.g:0;return q+(Math.max(-6,Math.min(6,v))+6)/12*.6+(3-Math.min(3,a.lv||0))/3*.4},0)/7;
+ if(k=="potential")return A.reduce(function(q,a){var v=a.iv?a.iv.p+a.iv.s+a.iv.k+a.iv.g:0;return q+(Math.max(-6,Math.min(6,v))+6)/12*.6+(5-Math.min(5,a.lv||0))/5*.4},0)/7;
  return 0}
 function lineScore(T,L,mx,pri){var f=0,bad=L.filter(function(i){return T.an[i].inj}).length;pri.forEach(function(k,i){f+=PW[i]*crit(T,L,k,mx)});return f+(crit(T,L,"ability",mx)+crit(T,L,"fitness",mx))*.5-bad*5000}
 function bestLu(T,pri){var N=T.an.length,idx=T.an.map(function(a,i){return i}),mx={GK:1,DF:1,MF:1,FW:1};T.an.forEach(function(a){var q=rscore(a);for(var r in mx)mx[r]=Math.max(mx[r],q[r])});
@@ -573,7 +573,7 @@ function vPf(i){var T=P(),a=T.an[i],s=SP[a.sp],rl=roles(T).filter(function(r){re
  if(s.r)h+='<p class="s">พลังแฝงประจำตัว: '+fx(s.ps)+"</p>";
  h+="<h3>ทักษะ (แตะเพื่อดูผลแฝง)</h3>"+a.tr.map(function(t){return'<button class="g'+(TSEL==t?" on":"")+'" onclick="tsel('+t+')">'+TR[t].n+" "+"★".repeat(1+((a.tq||{})[t]||0))+"</button>"}).join(" ")+a.tr.map(function(t){return TSEL==t?'<p class="s"><b>'+TR[t].n+"</b>: "+TR[t].d+"<br>ผลแฝง: "+fx(TR[t].m)+"</p>":""}).join("");
  h+='<h3 style="margin-top:8px">ประวัติการฝึก</h3><p class="s">'+(th.length?Object.keys(co).map(function(c){return CONT[c]+" x"+co[c]}).join(", ")+"<br>"+th.map(function(x){return CONT[x.c]+" ("+["สั้น","กลาง","ยาว"][x.d]+") "+(x.t>=0?(x.u?"ฝึกให้เก่งขึ้น: ":"ได้ ")+TR[x.t].n:"ได้ประสบการณ์")}).join("<br>"):"ยังไม่เคยไปฝึก")+"</p>";
- h+='<p class="s">การ์ด'+s.n+' <b>'+cards(a.sp)+'</b> ใบ <button class="g" onclick="up('+i+')"'+(!canUp(a)?" disabled":"")+'>พัฒนาขั้น '+(a.lv+1)+' (การ์ด '+need(a)+' + 🪙'+(a.lv>=3?"-":upc(a))+')</button></p>';
+ h+='<p class="s">การ์ด'+s.n+' <b>'+cards(a.sp)+'</b> ใบ <button class="g" onclick="up('+i+')"'+(!canUp(a)?" disabled":"")+'>พัฒนาขั้น '+(a.lv+1)+' (การ์ด '+need(a)+' + 🪙'+(a.lv>=5?"-":upc(a))+')</button></p>';
  h+='<p class="s"><button class="g" onclick="reroll('+i+')"'+(a.lv<1?" disabled":"")+'>รีโรลการเติบโต 🪙'+rrcost(a)+'</button> ใช้ไปแล้ว '+(a.rr||0)+' ครั้ง ผลสุ่มใหม่ ไม่รับประกันว่าดีขึ้น</p>';
  h+='<p class="s"><button class="g" onclick="toDorm('+i+')"'+(a.ag>20?" disabled":"")+'>ย้ายเข้าหอพักเยาวชน</button> <button class="g" onclick="wild('+i+',0)">คืนสู่ธรรมชาติ (ได้การ์ด x'+(1+a.lv)+')</button></p>';
  h+='<div class="row"><b class="s">ฝึกที่ทวีป</b><select onchange="G.td=+this.value;rd()">'+["สั้น 🪙"+tcost(0)+" (โอกาสได้ทักษะ ~55%)","กลาง 🪙"+tcost(1)+" (~80%)","ยาว 🪙"+tcost(2)+" (~100%)"].map(function(x,j){return'<option value="'+j+'"'+((G.td||0)==j?" selected":"")+">"+x+"</option>"}).join("")+'</select></div><div class="row" style="margin-top:6px">'+CONT.map(function(c,j){return'<button class="g" onclick="train2('+i+","+j+')">'+c+" ("+CP[j]+")</button>"}).join("")+"</div>";
@@ -604,9 +604,9 @@ function arche(a){if(!a.lv)return"ยังไม่เริ่มพัฒน�
  return k>=g*.3?"Sweeper-Keeper":"Shot-Stopper"}
 function cards(sp){return(G.cards||{})[SID[sp]]||0}
 function need(a){return(a.lv+1)*(SP[a.sp].r?3:1)}
-function upc(a){return[50,100,200][a.lv]*(SP[a.sp].r?2:1)}
-function canUp(a){return a.lv<3&&cards(a.sp)>=need(a)&&G.coins>=upc(a)}
-function up(i){var a=P().an[i];if(a.lv>=3||cards(a.sp)<need(a))return;var cc=upc(a);if(G.coins<cc){G.msg="เหรียญไม่พอสำหรับพัฒนา (ต้อง 🪙"+cc+")";return rd()}G.coins-=cc;G.cards[SID[a.sp]]-=need(a);addStage(a,G.coach);a.xp=(a.xp||0)+3;var x=a.gh[a.gh.length-1];
+function upc(a){return[50,100,200,400,800][a.lv]*(SP[a.sp].r?2:1)}
+function canUp(a){return a.lv<5&&cards(a.sp)>=need(a)&&G.coins>=upc(a)}
+function up(i){var a=P().an[i];if(a.lv>=5||cards(a.sp)<need(a))return;var cc=upc(a);if(G.coins<cc){G.msg="เหรียญไม่พอสำหรับพัฒนา (ต้อง 🪙"+cc+")";return rd()}G.coins-=cc;G.cards[SID[a.sp]]-=need(a);addStage(a,G.coach);a.xp=(a.xp||0)+3;var x=a.gh[a.gh.length-1];
  G.msg=a.nm+" พัฒนาขั้น "+a.lv+": เตะ/ความเร็ว +"+x.p+" แรง +"+x.s+" ทักษะ +"+x.k+" ป้องกัน +"+x.g;ev2(a.nm+" ("+SP[a.sp].n+") พัฒนาขั้น "+a.lv);save();rd()}
 function rrcost(a){var n=a.rr||0;return n<4?RRC[n]:RRC[3]*Math.pow(3,n-3)}
 function reroll(i){var a=P().an[i];if(!a.lv)return;var c=rrcost(a);if(G.coins<c){G.msg="เหรียญไม่พอสำหรับรีโรล (ต้อง 🪙"+c+")";return rd()}G.coins-=c;var o=gtot(a);a.rr=(a.rr||0)+1;regrow(a,G.coach);
